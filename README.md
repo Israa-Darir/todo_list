@@ -39,26 +39,5 @@
 - **Controlled Inputs:** كل الحقول.
 - **الأحداث:** onSubmit مع preventDefault، و stopPropagation، و onMouseEnter/Leave، و onKeyDown.
 
-## أسئلة قد يسألها الأستاذ
-- **لماذا tasks في App؟** لأن Stats والقائمة والأزرار كلها تحتاجها.
-- **لماذا draft داخل TaskForm؟** لا يحتاجه غيره.
-- **لماذا لا نخزّن القائمة المفلترة؟** حتى لا تتعارض نسختان من نفس البيانات.
-- **لماذا key={task.id} وليس index؟** لأن الحذف يغيّر الترتيب فتختلط حالة المهام.
-
-## التوسع (خارج الدروس الثلاثة)
-- **الحفظ:** localStorage مع useEffect (حالياً تضيع المهام عند تحديث الصفحة).
-- **useReducer:** عندما تكثر عمليات المهام، تُجمع في دالة واحدة:
-
-```js
-function tasksReducer(tasks, action) {
-  switch (action.type) {
-    case 'delete': return tasks.filter(t => t.id !== action.id);
-    case 'clearDone': return tasks.filter(t => !t.done);
-    default: return tasks;
-  }
-}
-// const [tasks, dispatch] = useReducer(tasksReducer, []);
-// dispatch({ type: 'delete', id });
-```
 
 </div>
