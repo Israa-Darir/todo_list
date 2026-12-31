@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Readex Pro', Tahoma, sans-serif; line-height: 1.7; }
+h1, h2 { font-family: 'Reem Kufi', 'Readex Pro', sans-serif; margin: 0; }
+
+.page { --bg: #eef1f6; --sheet: #ffffff; --ink: #14233f; --line: #dfe4ee;
+  --cover: #14233f; --gold: #c6a15b; --danger: #a92f45;
+  min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
+.page.dark { --bg: #0c1424; --sheet: #152038; --ink: #edf0f7; --line: #2c3a58;
+  --cover: #080e1c; --danger: #ff9dac; }
+.wrap { width: min(100% - 32px, 720px); margin-inline: auto; }
+
+.cover { background: var(--cover); color: #fff; padding: 40px 0 88px; border-top: 4px solid var(--gold); }
+.cover .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.cover h1 { font-size: 2.6rem; }
+.cover p { margin: 0; color: var(--gold); }
+.cover button { background: transparent; color: #fff; border-color: var(--gold); }
+
+.notebook { margin-top: -56px; margin-bottom: 48px; padding: clamp(16px, 4vw, 36px);
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 4px 4px 16px 16px;
+  box-shadow: 0 24px 48px -32px rgb(8 14 28 / .5); }
+.notebook > section p { margin-top: 0; }
+
+input, select, button { font: inherit; color: inherit; background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; }
+input:not([type='checkbox']) { flex: 1; min-width: 0; }
+input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--gold); }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--gold); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary, button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.row, li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toolbar { display: grid; gap: 10px; margin-block: 24px 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+.toolbar input { width: 100%; }
+ul { list-style: none; padding: 0; }
+li { padding: 14px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+li.hover { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+li span { flex: 1; overflow-wrap: anywhere; }
+li form { flex: 1; }
+li.high span { font-weight: 700; color: var(--danger); }
+li.low span { opacity: .7; }
+li.done span { text-decoration: line-through; opacity: .5; }
+
+.bar { height: 6px; background: var(--line); border-radius: 3px; }
+.bar div { height: 100%; background: var(--gold); border-radius: 3px; transition: width .3s; }
+section + form { margin-top: 24px; }
+.error { color: var(--danger); }
+.empty { text-align: center; padding: 24px 0; }
+pre { overflow-x: auto; padding: 16px; border: 1px dashed var(--line); text-align: left; }
+
+.footer { margin-top: auto; background: var(--cover); color: #fff; padding: 40px 0 24px; border-top: 4px solid var(--gold); }
+.footer h2 { color: var(--gold); }
+.footer p { margin: 4px 0 0; opacity: .8; }
+.footer dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px;
+  margin: 28px 0; padding-block: 20px; border-block: 1px solid rgb(198 161 91 / .4); }
+.footer dt { color: var(--gold); font-size: .85rem; }
+.footer dd { margin: 0; font-weight: 500; font-size: 1.1rem; }
+.footer small { opacity: .7; }
+
+/* اللمسة الفاخرة: ذهب على كحلي ليلي */
+.page { --cover: #0b152b; --gold: #d4b16a; }
+.cover { text-align: center; padding: 20px 0 110px;
+  background: radial-gradient(ellipse at 50% 0, #233a6b, var(--cover) 70%); border-bottom: 1px solid var(--gold); }
+.cover .wrap { display: block; }
+.cover nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-family: 'Reem Kufi', sans-serif; font-size: 1.3rem; color: var(--gold); }
+.cover h1 { font-family: 'Aref Ruqaa', serif; font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: 1.6; margin-top: 36px;
+  background: linear-gradient(100deg, #b8914a, #f7e3ad 50%, #b8914a);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover h1::after { content: '◆'; display: block; font-size: .8rem; color: var(--gold); }
+.cover p { color: #e9e4d6; font-weight: 300; margin-top: 8px; }
+.notebook { border-color: var(--gold); border-radius: 18px; outline: 1px solid var(--gold); outline-offset: -8px;
+  box-shadow: 0 32px 64px -32px rgb(5 10 24 / .65); }
+button.primary { background: linear-gradient(135deg, #e8cd8d, #b8914a); border-color: #b8914a; color: #0b152b; font-weight: 700; }
+.footer { text-align: center; }
